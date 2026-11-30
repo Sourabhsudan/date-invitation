@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Question for Jiya ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="confetti-layer" id="celebrationLayer"></div>
+
+    <!-- Envelope Screen -->
+    <section class="screen active" id="envelopeScreen">
+
+        <div class="card">
+            <h1>Hey Jiya! 💌</h1>
+
+            <p>I have something special for you...</p>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <span>❤️</span>
+                </div>
+            </div>
+
+            <button id="openEnvelopeBtn">
+                Open Your Letter 💌
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- Invitation Screen -->
+    <section class="screen" id="invitationScreen">
+
+        <div class="card">
+
+            <div class="emoji">🥰</div>
+
+            <h1>Dear Jiya,</h1>
+
+            <p class="message">
+                Every moment feels a little brighter when you're around.
+                So I wanted to ask you something special...
+            </p>
+
+            <h2>
+                Jiya, would you like to go on a date with me? ❤️
+            </h2>
+
+            <div class="buttons">
+
+                <button id="yesBtn" class="yes-btn">
+                    YES! 💖
+                </button>
+
+                <button id="noBtn" class="no-btn">
+                    NO 🙈
+                </button>
+
+            </div>
+
+            <p class="small-message" id="responseMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Date Choice Screen -->
+    <section class="screen" id="dateScreen">
+
+        <div class="card">
+
+            <div class="celebration-label">
+                SHE SAID YES! ✨
+            </div>
+
+            <div class="emoji">🎉💗🎉</div>
+
+            <h1>Yaaay, Jiya!</h1>
+
+            <p id="dateMessage">
+                This just made my day! Now let's plan our date.
+            </p>
+
+            <h2>What would you like to do?</h2>
+
+            <div class="date-options">
+
+                <button class="date-option" data-date="Coffee">
+                    ☕ Coffee
+                </button>
+
+                <button class="date-option" data-date="Dinner">
+                    🚘 Long Drive
+                </button>
+
+                <button class="date-option" data-date="A Walk">
+                    🌸 A Walk
+                </button>
+
+                <button class="date-option" data-date="A Walk">
+                  🎬 Movie
+                </button>
+
+            </div>
+
+            <input
+                type="text"
+                id="customDate"
+                placeholder="Or suggest your own idea..."
+            >
+
+            <button id="confirmDateBtn">
+                Confirm Our Date ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Confirmation Screen -->
+    <section class="screen" id="confirmationScreen">
+
+        <div class="card">
+
+            <div class="emoji">💑</div>
+
+            <h1>It's a Date! ❤️</h1>
+
+            <p id="finalMessage">
+                I can't wait to spend time with you, Jiya!
+            </p>
+
+            <p class="love-message">
+                Thank you for making me smile. 💕
+            </p>
+
+            <button id="restartBtn">
+                Start Again 💌
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -99,7 +99,7 @@
                     ☕ Coffee
                 </button>
 
-                <button class="date-option" data-date="Dinner">
+                <button class="date-option" data-date="Long Drive">
                     🚘 Long Drive
                 </button>
 
@@ -107,7 +107,7 @@
                     🌸 A Walk
                 </button>
 
-                <button class="date-option" data-date="A Walk">
+                <button class="date-option" data-date="Movie">
                   🎬 Movie
                 </button>
 
@@ -118,6 +118,27 @@
                 id="customDate"
                 placeholder="Or suggest your own idea..."
             >
+
+<div class="date-time-picker">
+
+    <h2>When should we meet? ❤️</h2>
+
+    <label for="datePicker">Choose your date:</label>
+    <input
+        type="date"
+        id="datePicker"
+        required
+    >
+
+    <label for="timePicker">Choose your time:</label>
+    <input
+        type="time"
+        id="timePicker"
+        required
+    >
+
+</div>
+
 
             <button id="confirmDateBtn">
                 Confirm Our Date ❤️
@@ -154,7 +175,11 @@
     </section>
 
 
-    <script src="js/script.js"></script>
+    <!-- EmailJS library -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Your JavaScript -->
+<script src="js/script.js"></script>
 
 </body>
 </html>

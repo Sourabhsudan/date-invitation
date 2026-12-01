@@ -1,4 +1,21 @@
-// Get HTML elements
+
+// ==========================================
+// EMAILJS CONFIGURATION
+// ==========================================
+
+const EMAILJS_PUBLIC_KEY = "X_F_X1qJWAYMoi_ZA";
+const EMAILJS_SERVICE_ID = "service_d8pdzge";
+const EMAILJS_TEMPLATE_ID = "template_nb5ya4k";
+
+// Initialize EmailJS
+emailjs.init({
+    publicKey: EMAILJS_PUBLIC_KEY
+});
+
+
+// ==========================================
+// GET HTML ELEMENTS
+// ==========================================
 
 const envelopeScreen = document.getElementById("envelopeScreen");
 const invitationScreen = document.getElementById("invitationScreen");
@@ -16,6 +33,10 @@ const responseMessage = document.getElementById("responseMessage");
 const customDate = document.getElementById("customDate");
 const confirmDateBtn = document.getElementById("confirmDateBtn");
 
+// NEW: Calendar and time inputs
+const datePicker = document.getElementById("datePicker");
+const timePicker = document.getElementById("timePicker");
+
 const finalMessage = document.getElementById("finalMessage");
 
 const heartsContainer = document.getElementById("heartsContainer");
@@ -24,12 +45,115 @@ const celebrationLayer = document.getElementById("celebrationLayer");
 const restartBtn = document.getElementById("restartBtn");
 
 
-// Screen navigation
+// ==========================================
+// CHECK REQUIRED ELEMENTS
+// ==========================================
+
+if (!datePicker || !timePicker) {
+    console.error(
+        "Date picker or time picker is missing. Check your HTML IDs."
+    );
+}
+
+
+// ==========================================
+// LOCAL DATE FUNCTION
+// ==========================================
+
+function getLocalDateString() {
+
+    const now = new Date();
+
+    const localDate = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    );
+
+    return localDate.toISOString().split("T")[0];
+
+}
+
+// Prevent selecting dates in the past
+if (datePicker) {
+    datePicker.min = getLocalDateString();
+}
+
+
+// ==========================================
+// EMAILJS NOTIFICATION FUNCTION
+// ==========================================
+
+let notificationSent = false;
+
+async function sendNotification(
+    response,
+    message,
+    dateIdea = "Not applicable",
+    selectedDate = "Not applicable",
+    selectedTime = "Not applicable"
+) {
+
+    if (notificationSent) {
+        return false;
+    }
+
+    // Prevent duplicate clicks while sending
+    notificationSent = true;
+
+    const templateParams = {
+
+        response: response,
+        message: message,
+        date_idea: dateIdea,
+        selected_date: selectedDate,
+        selected_time: selectedTime,
+        sent_at: new Date().toLocaleString()
+
+    };
+
+    try {
+
+        await emailjs.send(
+            EMAILJS_SERVICE_ID,
+            EMAILJS_TEMPLATE_ID,
+            templateParams
+        );
+
+        console.log("Email notification sent successfully!");
+
+        return true;
+
+    } catch (error) {
+
+        notificationSent = false;
+
+        console.error("EMAILJS ERROR:", error);
+        console.error("ERROR TEXT:", error.text);
+        console.error("ERROR STATUS:", error.status);
+
+        alert(
+            "Email failed!\n" +
+            "Status: " + (error.status || "Unknown") +
+            "\nReason: " +
+            (error.text || error.message || error)
+        );
+
+        return false;
+
+    }
+
+}
+
+
+// ==========================================
+// SCREEN NAVIGATION
+// ==========================================
 
 function showScreen(screen) {
 
     document.querySelectorAll(".screen").forEach(item => {
+
         item.classList.remove("active");
+
     });
 
     screen.classList.add("active");
@@ -37,7 +161,9 @@ function showScreen(screen) {
 }
 
 
-// Open envelope
+// ==========================================
+// OPEN ENVELOPE
+// ==========================================
 
 openEnvelopeBtn.addEventListener("click", () => {
 
@@ -56,7 +182,9 @@ openEnvelopeBtn.addEventListener("click", () => {
 });
 
 
-// Floating hearts
+// ==========================================
+// FLOATING HEARTS
+// ==========================================
 
 function createHeart() {
 
@@ -64,7 +192,7 @@ function createHeart() {
 
     heart.classList.add("heart");
 
-    heart.innerHTML = ["❤️", "💕", "💗", "💖", "💘"][
+    heart.textContent = ["❤️", "💕", "💗", "💖", "💘"][
         Math.floor(Math.random() * 5)
     ];
 
@@ -77,7 +205,9 @@ function createHeart() {
     heartsContainer.appendChild(heart);
 
     setTimeout(() => {
+
         heart.remove();
+
     }, 10000);
 
 }
@@ -85,9 +215,16 @@ function createHeart() {
 setInterval(createHeart, 700);
 
 
-// YES button
+// ==========================================
+// YES BUTTON
+// ==========================================
 
 yesBtn.addEventListener("click", () => {
+
+    // Prevent multiple YES clicks
+    if (yesBtn.disabled) {
+        return;
+    }
 
     launchConfetti();
 
@@ -103,25 +240,29 @@ yesBtn.addEventListener("click", () => {
 });
 
 
-// NO button
+// ==========================================
+// NO BUTTON
+// ==========================================
 
 let noClickCount = 0;
 
 const noMessages = [
+
     "Are you sure? 🥺",
     "Really sure? 😭",
     "No worries, Jiya ❤️"
+
 ];
 
-noBtn.addEventListener("click", () => {
+noBtn.addEventListener("click", async () => {
 
-    if (noClickCount < noMessages.length) {
-
-        responseMessage.textContent = noMessages[noClickCount];
-
-        noClickCount++;
-
+    if (noClickCount >= noMessages.length) {
+        return;
     }
+
+    responseMessage.textContent = noMessages[noClickCount];
+
+    noClickCount++;
 
     if (noClickCount === noMessages.length) {
 
@@ -131,22 +272,41 @@ noBtn.addEventListener("click", () => {
         responseMessage.textContent =
             "Thank you for being honest. No pressure at all. ❤️";
 
+        // Send final NO notification
+        await sendNotification(
+
+            "NO - Invitation Declined",
+
+            "Jiya has declined the date invitation.",
+
+            "Not applicable",
+
+            "Not applicable",
+
+            "Not applicable"
+
+        );
+
     }
 
 });
 
 
-// Confetti celebration
+// ==========================================
+// CONFETTI CELEBRATION
+// ==========================================
 
 function launchConfetti() {
 
     const colors = [
+
         "#ff4f87",
         "#ffb703",
         "#fb5607",
         "#8338ec",
         "#3a86ff",
         "#ff006e"
+
     ];
 
     for (let i = 0; i < 120; i++) {
@@ -169,7 +329,9 @@ function launchConfetti() {
         celebrationLayer.appendChild(piece);
 
         setTimeout(() => {
+
             piece.remove();
+
         }, 6000);
 
     }
@@ -177,7 +339,9 @@ function launchConfetti() {
 }
 
 
-// Date selection
+// ==========================================
+// DATE SELECTION
+// ==========================================
 
 let selectedDate = "";
 
@@ -188,7 +352,9 @@ dateOptions.forEach(option => {
     option.addEventListener("click", () => {
 
         dateOptions.forEach(item => {
+
             item.classList.remove("selected");
+
         });
 
         option.classList.add("selected");
@@ -202,7 +368,9 @@ dateOptions.forEach(option => {
 });
 
 
-// Custom date selection
+// ==========================================
+// CUSTOM DATE IDEA
+// ==========================================
 
 customDate.addEventListener("input", () => {
 
@@ -211,7 +379,9 @@ customDate.addEventListener("input", () => {
         selectedDate = "";
 
         dateOptions.forEach(item => {
+
             item.classList.remove("selected");
+
         });
 
     }
@@ -219,14 +389,22 @@ customDate.addEventListener("input", () => {
 });
 
 
-// Confirm date
+// ==========================================
+// CONFIRM DATE AND TIME
+// ==========================================
 
-confirmDateBtn.addEventListener("click", () => {
+confirmDateBtn.addEventListener("click", async () => {
 
     const customChoice = customDate.value.trim();
 
     const finalChoice = customChoice || selectedDate;
 
+    const chosenDate = datePicker.value;
+
+    const chosenTime = timePicker.value;
+
+
+    // Validate date idea
     if (!finalChoice) {
 
         alert("Please choose a date idea first! ❤️");
@@ -235,38 +413,130 @@ confirmDateBtn.addEventListener("click", () => {
 
     }
 
+
+    // Validate calendar date
+    if (!chosenDate) {
+
+        alert("Please select your date on the calendar! ❤️");
+
+        return;
+
+    }
+
+
+    // Validate selected time
+    if (!chosenTime) {
+
+        alert("Please select a time for our date! ❤️");
+
+        return;
+
+    }
+
+
+    // Prevent past dates
+    if (chosenDate < getLocalDateString()) {
+
+        alert("Please select a future date! ❤️");
+
+        return;
+
+    }
+
+
+    // Prevent double submission
+    if (notificationSent || confirmDateBtn.disabled) {
+        return;
+    }
+
+    confirmDateBtn.disabled = true;
+
+
+    // Format date and time for display
+    const formattedDate = new Date(
+        chosenDate + "T" + chosenTime
+    ).toLocaleString([], {
+
+        dateStyle: "long",
+        timeStyle: "short"
+
+    });
+
+
+    // Display confirmation
     finalMessage.textContent =
-        `Our date plan: ${finalChoice}! I can't wait, Jiya! ❤️`;
+        `Our date plan: ${finalChoice} on ${formattedDate}! I can't wait, Jiya! ❤️`;
+
 
     showScreen(confirmationScreen);
 
     launchConfetti();
 
+
+    // Send YES email with date and time
+    await sendNotification(
+
+        "YES - Invitation Accepted ❤️",
+
+        "Jiya accepted the invitation and confirmed the date!",
+
+        finalChoice,
+
+        chosenDate,
+
+        chosenTime
+
+    );
+
+
+    confirmDateBtn.disabled = false;
+
 });
 
 
-// Restart website
+// ==========================================
+// RESTART WEBSITE
+// ==========================================
 
 restartBtn.addEventListener("click", () => {
 
     selectedDate = "";
+
     noClickCount = 0;
+
+    notificationSent = false;
 
     responseMessage.textContent = "";
 
     customDate.value = "";
 
+    datePicker.value = "";
+
+    timePicker.value = "";
+
     noBtn.disabled = false;
+
     yesBtn.disabled = false;
 
+    confirmDateBtn.disabled = false;
+
+
+    // Clear selected date idea
     dateOptions.forEach(option => {
+
         option.classList.remove("selected");
+
     });
 
+
+    // Reset envelope
     envelope.classList.remove("open");
 
+
+    // Reset invitation message
     document.getElementById("dateMessage").textContent =
         "This just made my day! Now let's plan our date.";
+
 
     showScreen(envelopeScreen);
 

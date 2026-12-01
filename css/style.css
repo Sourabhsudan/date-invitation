@@ -320,6 +320,42 @@ input:focus {
     }
 }
 
+
+.date-time-picker {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.date-time-picker h2 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.date-time-picker label {
+    display: block;
+    margin: 12px 0 7px;
+    font-weight: bold;
+    color: #ff4f87;
+}
+
+.date-time-picker input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #ffb6c9;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #fff;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.date-time-picker input:focus {
+    outline: none;
+    border-color: #ff4f87;
+    box-shadow: 0 0 8px rgba(255, 79, 135, 0.2);
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

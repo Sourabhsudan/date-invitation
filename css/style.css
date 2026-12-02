@@ -364,3 +364,36 @@ input:focus {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Personal invitation message */
+
+#invitationScreen .message {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 14px 0;
+    color: #606060;
+}
+
+/* Romantic signature */
+
+.signature {
+    font-size: 12px;
+    font-style: italic;
+    color: #b56b85;
+    margin-top: 25px;
+    line-height: 1.5;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    #invitationScreen .message {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .signature {
+        font-size: 11px;
+    }
+}

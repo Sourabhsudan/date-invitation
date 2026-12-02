@@ -1,8 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>A Special Question for Jiya ❤️</title>
 
@@ -11,99 +15,115 @@
 
 <body>
 
+    <!-- Background Hearts and Confetti -->
+
     <div class="hearts-container" id="heartsContainer"></div>
+
     <div class="confetti-layer" id="celebrationLayer"></div>
 
+
+    <!-- ============================= -->
     <!-- Envelope Screen -->
+    <!-- ============================= -->
+
     <section class="screen active" id="envelopeScreen">
 
         <div class="card">
+
             <h1>Hey Jiya! 💌</h1>
 
             <p>
                 I made a little something just for you.
                 I hope it brings a smile to your face... ❤️
             </p>
+
             <div class="envelope" id="envelope">
+
                 <div class="envelope-flap"></div>
+
                 <div class="envelope-body">
                     <span>❤️</span>
                 </div>
+
             </div>
 
             <button id="openEnvelopeBtn">
                 Open Your Letter 💌
             </button>
+
         </div>
 
     </section>
 
 
+    <!-- ============================= -->
     <!-- Invitation Screen -->
-   
-<!-- Invitation Screen -->
-<section class="screen" id="invitationScreen">
+    <!-- ============================= -->
 
-    <div class="card">
+    <section class="screen" id="invitationScreen">
 
-        <div class="emoji">🥰</div>
+        <div class="card">
 
-        <h1>Dear Jiya,</h1>
+            <div class="emoji">🥰</div>
 
-        <p class="message">
-            I could have asked you with a simple text,
-            but someone as special as you deserves
-            a little more effort.
-        </p>
+            <h1>Dear Jiya,</h1>
 
-        <p class="message">
-            There's something about you that makes
-            ordinary moments feel a little more special,
-            and I'd love to spend more of those moments
-            with you.
-        </p>
+            <p class="message">
+                I could have asked you with a simple text,
+                but someone as special as you deserves
+                a little more effort.
+            </p>
 
-        <p class="message">
-            So, with a little bit of code, a lot of thought,
-            and a whole lot of courage,
-            I have something to ask you...
-        </p>
+            <p class="message">
+                There's something about you that makes
+                ordinary moments feel a little more special,
+                and I'd love to spend more of those moments
+                with you.
+            </p>
 
-        <h2>
-            Jiya, would you like to go on a date with me? ❤️
-        </h2>
+            <p class="message">
+                So, with a little bit of code,
+                a lot of thought, and a whole lot of courage,
+                I have something to ask you...
+            </p>
 
-        <div class="buttons">
+            <h2>
+                Jiya, would you like to go on a date with me? ❤️
+            </h2>
 
-            <button id="yesBtn" class="yes-btn">
-                YES! 💖
-            </button>
+            <div class="buttons">
 
-            <button id="noBtn" class="no-btn">
-                NO 🙈
-            </button>
+                <button id="yesBtn" class="yes-btn">
+                    YES! 💖
+                </button>
+
+                <button id="noBtn" class="no-btn">
+                    NO 🙈
+                </button>
+
+            </div>
+
+            <p class="small-message" id="responseMessage"></p>
+
+            <p class="signature">
+                Made with a little code and a lot of courage. ❤️
+            </p>
 
         </div>
 
-        <p class="small-message" id="responseMessage"></p>
-
-        <p class="signature">
-            Made with a little code and a lot of courage. ❤️
-        </p>
-
-    </div>
-
-</section>
+    </section>
 
 
-
+    <!-- ============================= -->
     <!-- Date Choice Screen -->
+    <!-- ============================= -->
+
     <section class="screen" id="dateScreen">
 
         <div class="card">
 
             <div class="celebration-label">
-                SHE SAID YES! ✨
+                YOU JUST MADE MY DAY! ✨
             </div>
 
             <div class="emoji">🎉💗🎉</div>
@@ -111,7 +131,11 @@
             <h1>Yaaay, Jiya!</h1>
 
             <p id="dateMessage">
-                This just made my day! Now let's plan our date.
+                You've just given me another reason to smile! 🥰
+                <br><br>
+                Now, let's plan something that you'll enjoy.
+                You choose the date, and I'll take care of
+                the rest. ❤️
             </p>
 
             <h2>What would you like to do?</h2>
@@ -131,7 +155,7 @@
                 </button>
 
                 <button class="date-option" data-date="Movie">
-                  🎬 Movie
+                    🎬 Movie
                 </button>
 
             </div>
@@ -139,29 +163,38 @@
             <input
                 type="text"
                 id="customDate"
+                aria-label="Suggest your own date idea"
                 placeholder="Or suggest your own idea..."
             >
 
-<div class="date-time-picker">
 
-    <h2>When should we meet? ❤️</h2>
+            <!-- Date and Time Selection -->
 
-    <label for="datePicker">Choose your date:</label>
-    <input
-        type="date"
-        id="datePicker"
-        required
-    >
+            <div class="date-time-picker">
 
-    <label for="timePicker">Choose your time:</label>
-    <input
-        type="time"
-        id="timePicker"
-        required
-    >
+                <h2>When should we meet? ❤️</h2>
 
-</div>
+                <label for="datePicker">
+                    Choose your date:
+                </label>
 
+                <input
+                    type="date"
+                    id="datePicker"
+                    required
+                >
+
+                <label for="timePicker">
+                    Choose your time:
+                </label>
+
+                <input
+                    type="time"
+                    id="timePicker"
+                    required
+                >
+
+            </div>
 
             <button id="confirmDateBtn">
                 Confirm Our Date ❤️
@@ -172,12 +205,15 @@
     </section>
 
 
+    <!-- ============================= -->
     <!-- Confirmation Screen -->
+    <!-- ============================= -->
+
     <section class="screen" id="confirmationScreen">
 
         <div class="card">
 
-            <div class="emoji">💑</div>
+            <div class="emoji">🥰❤️</div>
 
             <h1>It's a Date! ❤️</h1>
 
@@ -186,11 +222,25 @@
             </p>
 
             <p class="love-message">
-                Thank you for making me smile. 💕
+
+                Of all the things I've created with code,
+                this might just be my favourite.
+
+                <br><br>
+
+                Not because of the website,
+                but because of the person I made it for.
+
+                <br><br>
+
+                Thank you for making my day a little more
+                special. I'm really looking forward
+                to seeing you. ❤️
+
             </p>
 
             <button id="restartBtn">
-                Start Again 💌
+                Read Your Letter Again 💌
             </button>
 
         </div>
@@ -198,11 +248,15 @@
     </section>
 
 
-    <!-- EmailJS library -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- EmailJS Library -->
 
-<!-- Your JavaScript -->
-<script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+    <!-- Custom JavaScript -->
+
+    <script src="js/script.js"></script>
 
 </body>
+
 </html>

@@ -397,3 +397,52 @@ input:focus {
         font-size: 11px;
     }
 }
+
+/* ============================= */
+/* Personal Invitation Messages */
+/* ============================= */
+
+#invitationScreen .message {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 14px 0;
+    color: #606060;
+}
+
+/* Romantic Signature */
+
+#invitationScreen .signature {
+    font-size: 12px;
+    font-style: italic;
+    color: #b56b85;
+    margin-top: 25px;
+    line-height: 1.5;
+}
+
+/* Final Confirmation Message */
+
+#confirmationScreen .love-message {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #a94c70;
+    margin: 20px 0;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+
+    #invitationScreen .message {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    #invitationScreen .signature {
+        font-size: 11px;
+    }
+
+    #confirmationScreen .love-message {
+        font-size: 14px;
+    }
+
+}

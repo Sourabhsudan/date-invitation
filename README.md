@@ -1,4 +1,4 @@
-# A Little Surprise for Jiya 💌
+# A Little Surprise  💌
 
 A responsive, single-page date invitation built with semantic HTML, modern CSS, and vanilla JavaScript.
 
